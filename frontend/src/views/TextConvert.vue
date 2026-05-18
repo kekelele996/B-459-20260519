@@ -28,6 +28,9 @@
         <el-button type="warning" @click="convert('titlecase')" :loading="loading">
           首字母大写
         </el-button>
+        <el-button type="info" @click="convert('deduplicate')" :loading="loading">
+          去重行
+        </el-button>
       </div>
 
       <div class="result-section" v-if="result">

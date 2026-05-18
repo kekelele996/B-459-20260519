@@ -5,6 +5,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 @Service
 public class TextConvertService {
     private static final Logger logger = LoggerFactory.getLogger(TextConvertService.class);
@@ -23,9 +26,26 @@ public class TextConvertService {
                 return text.toLowerCase();
             case "titlecase":
                 return toTitleCase(text);
+            case "deduplicate":
+                return deduplicateLines(text);
             default:
                 throw new BusinessException("不支持的转换类型: " + type);
         }
+    }
+
+    private String deduplicateLines(String text) {
+        String[] lines = text.split("\n");
+        Set<String> seen = new LinkedHashSet<>();
+        StringBuilder result = new StringBuilder();
+        for (String line : lines) {
+            if (seen.add(line)) {
+                if (result.length() > 0) {
+                    result.append("\n");
+                }
+                result.append(line);
+            }
+        }
+        return result.toString();
     }
 
     private String toTitleCase(String text) {
