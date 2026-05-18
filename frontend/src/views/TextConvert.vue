@@ -3,7 +3,7 @@
     <el-card class="main-card">
       <div slot="header" class="card-header">
         <el-button icon="el-icon-back" @click="goBack" circle></el-button>
-        <h2>英文大小写转换</h2>
+        <h2>文本处理工具</h2>
         <div></div>
       </div>
 
@@ -27,6 +27,9 @@
         </el-button>
         <el-button type="warning" @click="convert('titlecase')" :loading="loading">
           首字母大写
+        </el-button>
+        <el-button type="info" @click="convert('removeduplicate')" :loading="loading">
+          去重行
         </el-button>
       </div>
 
