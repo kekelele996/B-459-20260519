@@ -2,7 +2,7 @@ package com.toolplatform.dto;
 
 public class TextConvertRequest {
     private String text;
-    private String type; // uppercase, lowercase, titlecase
+    private String type; // uppercase, lowercase, titlecase, deduplicate
 
     public String getText() {
         return text;
